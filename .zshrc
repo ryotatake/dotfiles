@@ -113,6 +113,10 @@ SAVEHIST=100000
 # 毎回止めて、人も AI エージェントも都度 >| に書き直す羽目になるので、fish/bash と同じ挙動に戻す
 setopt CLOBBER
 
+# 一致しない glob でコマンドごと止まると、引用符なしの `HEAD^` や URL の `?`、
+# AI エージェントが書く `grep --include=*.js` が実行されないので、bash と同じく文字列のまま渡す
+setopt NO_NOMATCH
+
 export EDITOR=vim
 
 typeset -U path
