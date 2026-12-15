@@ -26,9 +26,12 @@ else
 fi
 alias la="ls -al"
 alias ll="ls -l"
-alias rm="rm -i"
-alias cp="cp -i"
-alias mv="mv -i"
+# Claude Code の Bash ツールには確認に答える端末がなく、-i だと上書きが黙って取りやめになるか入力待ちで止まる
+if [[ -z "$CLAUDECODE" ]]; then
+  alias rm="rm -i"
+  alias cp="cp -i"
+  alias mv="mv -i"
+fi
 alias g="git"
 export EDITOR=vim
 export PATH=/usr/local/bin:$HOME/bin:/sbin:/usr/sbin:/usr/bin:$PATH
@@ -39,6 +42,9 @@ export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info --
 export FZF_DEFAULT_COMMAND='ag --hidden --ignore .git -g ""'
 
 [[ -f ~/dotfiles-local/.bashrc ]] && source ~/dotfiles-local/.bashrc
+
+# mise が入れるパスを先頭に保つため、PATH をいじる設定より後で activate する
+command -v mise >/dev/null && eval "$(mise activate bash)"
 alias sudo="sudo env PATH=$PATH"
 
 # https://qiita.com/tak-onda/items/a90b63d9618d6b15c18c
